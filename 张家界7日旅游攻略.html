@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>张家界7日独行攻略 · 3000元自然之旅</title>
+<style>
+  :root {
+    --green-deep: #1a5d3a;
+    --green-mid: #2d8f56;
+    --green-light: #e8f5ee;
+    --orange: #f0932b;
+    --orange-light: #fef4e8;
+    --blue: #3498db;
+    --gray-900: #1a1a2e;
+    --gray-700: #444;
+    --gray-500: #777;
+    --gray-300: #ddd;
+    --gray-100: #f5f5f5;
+    --white: #fff;
+    --radius: 14px;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --shadow-hover: 0 8px 30px rgba(0,0,0,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    background: var(--gray-100);
+    color: var(--gray-900);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0d3b24 0%, #1a5d3a 40%, #2d8f56 100%);
+    color: #fff;
+    padding: 60px 0 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+      radial-gradient(ellipse 80% 50% at 50% 100%, rgba(255,255,255,0.08), transparent),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300'%3E%3Cpath d='M0,300 L0,180 Q50,120 100,150 T200,130 Q250,90 300,120 T400,100 Q450,60 500,90 T600,70 Q650,40 700,70 T800,50 Q850,30 900,60 T1000,40 Q1050,20 1100,50 T1200,30 L1200,300 Z' fill='rgba(255,255,255,0.04)'/%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: bottom;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero h1 { font-size: 2.6rem; font-weight: 800; letter-spacing: 2px; margin-bottom: 10px; }
+  .hero .subtitle { font-size: 1.15rem; opacity: 0.85; font-weight: 300; }
+  .hero .badges { margin-top: 20px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .hero .badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    backdrop-filter: blur(4px);
+  }
+
+  /* Section */
+  section { padding: 40px 0; }
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::before {
+    content: '';
+    width: 5px;
+    height: 28px;
+    background: var(--green-mid);
+    border-radius: 3px;
+  }
+
+  /* Overview cards */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+  }
+  .overview-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s;
+  }
+  .overview-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  .overview-card .icon { font-size: 2rem; margin-bottom: 8px; }
+  .overview-card .label { font-size: 0.85rem; color: var(--gray-500); }
+  .overview-card .value { font-size: 1.3rem; font-weight: 700; color: var(--green-deep); margin-top: 4px; }
+
+  /* Budget */
+  .budget-wrap {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: var(--shadow);
+  }
+  .budget-chart {
+    display: flex;
+    height: 36px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 20px 0;
+  }
+  .budget-chart .seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: #fff;
+    font-weight: 600;
+    transition: opacity 0.2s;
+  }
+  .budget-chart .seg:hover { opacity: 0.85; }
+  .budget-legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+  .legend-dot { width: 14px; height: 14px; border-radius: 4px; }
+  .budget-table { width: 100%; margin-top: 24px; border-collapse: collapse; }
+  .budget-table th { 
+    text-align: left; padding: 10px 14px; 
+    background: var(--green-light); 
+    color: var(--green-deep); 
+    font-size: 0.9rem; 
+    font-weight: 600;
+  }
+  .budget-table th:first-child { border-radius: 8px 0 0 8px; }
+  .budget-table th:last-child { border-radius: 0 8px 8px 0; text-align: right; }
+  .budget-table td { 
+    padding: 10px 14px; 
+    border-bottom: 1px solid var(--gray-300); 
+    font-size: 0.92rem; 
+  }
+  .budget-table td:last-child { text-align: right; font-weight: 600; }
+  .budget-table tr:last-child td { border-bottom: none; }
+  .budget-total td {
+    border-top: 2px solid var(--green-mid);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--green-deep);
+    padding-top: 14px;
+  }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 0; }
+  .day-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .day-card:hover { box-shadow: var(--shadow-hover); }
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 24px;
+    color: #fff;
+  }
+  .day-header.d1 { background: linear-gradient(135deg, #2d8f56, #1a5d3a); }
+  .day-header.d2 { background: linear-gradient(135deg, #27ae60, #1e8449); }
+  .day-header.d3 { background: linear-gradient(135deg, #229954, #196f3d); }
+  .day-header.d4 { background: linear-gradient(135deg, #1e8449, #145a32); }
+  .day-header.d5 { background: linear-gradient(135deg, #f0932b, #d35400); }
+  .day-header.d6 { background: linear-gradient(135deg, #e67e22, #ba4a00); }
+  .day-header.d7 { background: linear-gradient(135deg, #3498db, #2471a3); }
+  .day-num {
+    background: rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .day-title { font-size: 1.2rem; font-weight: 700; }
+  .day-tag { margin-left: auto; font-size: 0.8rem; background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 20px; }
+  .day-body { padding: 20px 24px; }
+  .schedule-item {
+    display: flex;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--gray-300);
+  }
+  .schedule-item:last-child { border-bottom: none; }
+  .schedule-time {
+    min-width: 80px;
+    font-weight: 700;
+    color: var(--green-mid);
+    font-size: 0.9rem;
+  }
+  .schedule-content { flex: 1; }
+  .schedule-content .sc-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 2px; }
+  .schedule-content .sc-desc { font-size: 0.88rem; color: var(--gray-500); }
+  .day-cost {
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: var(--gray-100);
+    border-radius: 10px;
+    font-size: 0.88rem;
+    color: var(--gray-700);
+    display: flex;
+    justify-content: space-between;
+  }
+  .day-cost .amount { font-weight: 700; color: var(--orange); }
+
+  /* Tips */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .tip-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--green-mid);
+  }
+  .tip-card.food { border-left-color: var(--orange); }
+  .tip-card.save { border-left-color: var(--blue); }
+  .tip-card h3 { font-size: 1.05rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .tip-card ul { list-style: none; }
+  .tip-card li { font-size: 0.9rem; color: var(--gray-700); padding: 4px 0; padding-left: 20px; position: relative; }
+  .tip-card li::before { content: '•'; position: absolute; left: 6px; color: var(--green-mid); font-weight: bold; }
+
+  /* Packing */
+  .packing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .packing-group {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .packing-group h4 { font-size: 1rem; margin-bottom: 10px; color: var(--green-deep); }
+  .packing-group .items { display: flex; flex-wrap: wrap; gap: 8px; }
+  .packing-group .item {
+    background: var(--green-light);
+    color: var(--green-deep);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--gray-900);
+    color: rgba(255,255,255,0.6);
+    font-size: 0.85rem;
+  }
+  .footer .heart { color: #e74c3c; }
+
+  /* Warning box */
+  .warning-box {
+    background: #fff9e6;
+    border: 1px solid #ffe082;
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 0.9rem;
+    color: #7d6608;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .warning-box .icon { font-size: 1.2rem; flex-shrink: 0; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.8rem; }
+    .day-header { flex-wrap: wrap; }
+    .day-tag { margin-left: 0; margin-top: 4px; }
+    .schedule-item { flex-direction: column; gap: 4px; }
+    .schedule-time { min-width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="container hero-content">
+    <h1>🏔️ 张家界7日独行攻略</h1>
+    <p class="subtitle">醴陵出发 · 3000元预算 · 自然风光深度游</p>
+    <div class="badges">
+      <span class="badge">🚄 高铁往返</span>
+      <span class="badge">🌲 森林公园3日深度</span>
+      <span class="badge">⛰️ 天门山·大峡谷</span>
+      <span class="badge">🎒 单人独行</span>
+    </div>
+  </div>
+</div>
+
+<!-- Overview -->
+<section>
+  <div class="container">
+    <div class="section-title">行程概览</div>
+    <div class="overview-grid">
+      <div class="overview-card">
+        <div class="icon">📅</div>
+        <div class="label">行程天数</div>
+        <div class="value">7天6晚</div>
+      </div>
+      <div class="overview-card">
+        <div class="icon">💰</div>
+        <div class="label">总预算</div>
+        <div class="value">¥2,892</div>
+      </div>
+      <div class="overview-card">
+        <div class="icon">📍</div>
+        <div class="label">目的地</div>
+        <div class="value">张家界</div>
+      </div>
+      <div class="overview-card">
+        <div class="icon">🚄</div>
+        <div class="label">单程交通</div>
+        <div class="value">约3.5h</div>
+      </div>
+      <div class="overview-card">
+        <div class="icon">🥾</div>
+        <div class="label">日均步行</div>
+        <div class="value">8-12km</div>
+      </div>
+    </div>
+
+    <div class="warning-box">
+      <span class="icon">💡</span>
+      <div>
+        <strong>为什么选张家界？</strong><br>
+        同在湖南，醴陵出发高铁3.5小时直达，交通成本低；世界自然遗产、阿凡达取景地，自然风光顶级；景区消费可控，3000元预算可深度游览核心景点，是性价比最高的自然风光目的地。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Budget -->
+<section style="background: var(--white);">
+  <div class="container">
+    <div class="section-title">预算明细（总计 ¥2,892）</div>
+    <div class="budget-wrap">
+      <div class="budget-chart">
+        <div class="seg" style="width:13.1%; background:#2d8f56;">交通</div>
+        <div class="seg" style="width:6.6%; background:#f0932b;">当地</div>
+        <div class="seg" style="width:22.1%; background:#3498db;">住宿</div>
+        <div class="seg" style="width:25.0%; background:#9b59b6;">门票</div>
+        <div class="seg" style="width:21.8%; background:#e74c3c;">餐饮</div>
+        <div class="seg" style="width:11.4%; background:#1abc9c;">其他</div>
+      </div>
+      <div class="budget-legend">
+        <div class="legend-item"><span class="legend-dot" style="background:#2d8f56;"></span>往返交通 ¥380</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#f0932b;"></span>当地交通 ¥190</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#3498db;"></span>住宿6晚 ¥640</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#9b59b6;"></span>景区门票 ¥722</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#e74c3c;"></span>餐饮7天 ¥630</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#1abc9c;"></span>其他 ¥330</div>
+      </div>
+
+      <table class="budget-table">
+        <thead>
+          <tr>
+            <th>项目</th>
+            <th>明细</th>
+            <th>金额</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>🚄 往返高铁</td>
+            <td>醴陵东→长沙南 ¥40 + 长沙南→张家界西 ¥150，往返同价</td>
+            <td>¥380</td>
+          </tr>
+          <tr>
+            <td>🚌 当地交通</td>
+            <td>张家界西→武陵源巴士、景区间班车、公交等</td>
+            <td>¥190</td>
+          </tr>
+          <tr>
+            <td>🏨 住宿（6晚）</td>
+            <td>武陵源民宿4晚×¥100 + 市区经济酒店2晚×¥120</td>
+            <td>¥640</td>
+          </tr>
+          <tr>
+            <td>🎫 景区门票</td>
+            <td>森林公园4日通票¥225 + 天门山¥235 + 大峡谷玻璃桥¥128 + 宝峰湖¥96 + 十里画廊小火车¥38</td>
+            <td>¥722</td>
+          </tr>
+          <tr>
+            <td>🍚 餐饮（7天）</td>
+            <td>日均¥90，早餐¥10+午餐¥35+晚餐¥45</td>
+            <td>¥630</td>
+          </tr>
+          <tr>
+            <td>📋 其他</td>
+            <td>保险¥30 + 零食水¥50 + 特产¥100 + 应急备用¥150</td>
+            <td>¥330</td>
+          </tr>
+          <tr class="budget-total">
+            <td>合计</td>
+            <td>剩余 ¥108 可灵活使用</td>
+            <td>¥2,892</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Itinerary -->
+<section>
+  <div class="container">
+    <div class="section-title">每日行程</div>
+    <div class="timeline">
+
+      <!-- Day 1 -->
+      <div class="day-card">
+        <div class="day-header d1">
+          <div class="day-num">DAY 1</div>
+          <div class="day-title">醴陵 → 张家界 · 初到安顿</div>
+          <div class="day-tag">🚄 交通日</div>
+        </div>
+        <div class="day-body">
+          <div class="schedule-item">
+            <div class="schedule-time">08:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">醴陵东站出发</div>
+              <div class="sc-desc">乘高铁前往长沙南站（约30分钟）。建议提前在12306购票，选靠窗座位。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">09:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">长沙南站换乘</div>
+              <div class="sc-desc">站内换乘前往张家界西站的高铁（约2.5小时）。沿途可欣赏湘西山色渐入佳境。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">12:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">抵达张家界西站</div>
+              <div class="sc-desc">出站后乘坐张家界西→武陵源的客运大巴（约40分钟，¥12），前往武陵源区入住。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">14:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">入住武陵源民宿</div>
+              <div class="sc-desc">建议住在武陵源标志门附近，步行可达景区入口，周边餐饮便利。推荐在美团/携程预订评价4.5+的民宿。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">16:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">逛溪布街</div>
+              <div class="sc-desc">武陵源区的步行街，免费游览。感受土家族风情建筑，买些零食补给，为明天徒步储备能量。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">18:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">晚餐：土家三下锅</div>
+              <div class="sc-desc">张家界特色菜，腊肉、豆腐、萝卜一锅炖，人均¥40。推荐溪布街周边的小馆子，量大实惠。</div>
+            </div>
+          </div>
+          <div class="day-cost">
+            <span>当日花费：高铁¥190 + 巴士¥12 + 住宿¥100 + 餐饮¥70 + 零食¥20</span>
+            <span class="amount">¥392</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 2 -->
+      <div class="day-card">
+        <div class="day-header d2">
+          <div class="day-num">DAY 2</div>
+          <div class="day-title">森林公园 · 金鞭溪 + 袁家界</div>
+          <div class="day-tag">🌲 阿凡达取景地</div>
+        </div>
+        <div class="day-body">
+          <div class="schedule-item">
+            <div class="schedule-time">07:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">森林公园门票站入园</div>
+              <div class="sc-desc">从武陵源标志门进入，购买4日通票（¥225，含景区环保车）。建议自带午餐干粮，景区内餐饮较贵。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">08:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">金鞭溪徒步（全长7.5km）</div>
+              <div class="sc-desc">张家界最美峡谷溪流，沿溪平缓好走，全程约2.5小时。途中可见"神鹰护鞭"、"劈山救母"等奇石。水清林幽，猕猴出没，注意不要喂食和挑逗猴子！</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">11:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">千里相会 → 乱窜坡上山</div>
+              <div class="sc-desc">从金鞭溪后半段走乱窜坡上袁家界，全程上坡约1.5小时。也可坐百龙天梯（¥72，自选）上山，省体力。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">13:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">袁家界核心景区</div>
+              <div class="sc-desc">阿凡达"哈利路亚山"取景地！乾坤柱（悬浮山原型）、迷魂台、天下第一桥、后花园。石柱林立，云雾缭绕时如仙境。建议慢慢游览，拍照2小时。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">16:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">环保车返程出园</div>
+              <div class="sc-desc">从袁家界坐环保车到百龙天梯下站，再转车至标志门出园。返回民宿休息。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">18:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">晚餐：土家腊肉炒饭 + 酸萝卜</div>
+              <div class="sc-desc">武陵源街边小炒店，人均¥35。走了一天大口吃饭特别香。</div>
+            </div>
+          </div>
+          <div class="day-cost">
+            <span>当日花费：门票¥225 + 住宿¥100 + 餐饮¥65 + 干粮¥15</span>
+            <span class="amount">¥405</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 3 -->
+      <div class="day-card">
+        <div class="day-header d3">
+          <div class="day-num">DAY 3</div>
+          <div class="day-title">森林公园 · 杨家界 + 天子山</div>
+          <div class="day-tag">⛰️ 落日云海</div>
+        </div>
+        <div class="day-body">
+          <div class="schedule-item">
+            <div class="schedule-time">07:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">标志门入园 → 环保车至杨家界</div>
+              <div class="sc-desc">用昨日通票再次入园，无需另购票。环保车约30分钟到达杨家界索道站。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">08:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">杨家界：乌龙寨 + 天波府</div>
+              <div class="sc-desc">张家界最险峻的景区！乌龙寨曾是土匪窝，道路窄而陡，需侧身过"卡门"。天波府观景台可看绝壁石墙群，气势磅礴。全程徒步约3小时。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">12:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">午餐：自带干粮</div>
+              <div class="sc-desc">在杨家界休息区吃自带的面包、卤蛋、水果，省时省钱。景区盒饭¥30+，性价比低。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">13:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">环保车前往天子山</div>
+              <div class="sc-desc">从杨家界坐环保车约15分钟到天子山。天子山是张家界最高点，俯瞰整个武陵源。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">14:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">天子山核心观景台</div>
+              <div class="sc-desc">贺龙公园→仙女散花→御笔峰→点将台→天子阁。御笔峰是张家界标志性景观，石峰如笔直插云霄。云雾天最美，如水墨画卷。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">17:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">天子山看日落 🌅</div>
+              <div class="sc-desc">点将台或天子阁是看日落最佳点位。夕阳染红石柱群，云海翻涌，此行最震撼的画面之一。看完日落坐索道下山（¥67）或环保车出园。</div>
+            </div>
+          </div>
+          <div class="day-cost">
+            <span>当日花费：住宿¥100 + 餐饮¥55 + 干粮¥20 + 天子山索道¥67</span>
+            <span class="amount">¥242</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 4 -->
+      <div class="day-card">
+        <div class="day-header d4">
+          <div class="day-num">DAY 4</div>
+          <div class="day-title">森林公园 · 十里画廊 + 转场市区</div>
+          <div class="day-tag">🎨 轻松半日</div>
+        </div>
+        <div class="day-body">
+          <div class="schedule-item">
+            <div class="schedule-time">08:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">十里画廊</div>
+              <div class="sc-desc">通票最后一天。十里画廊全程5km，可步行也可坐观光小火车（¥38）。沿途看"采药老人""三姐妹峰""食指峰"等象形石，轻松悠闲。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">10:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">大观台远眺</div>
+              <div class="sc-desc">十里画廊尽头上方的大观台，人少景美，可俯瞰沟谷全景，适合拍照发呆。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">12:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">出园 · 退房 · 午餐</div>
+              <div class="sc-desc">回民宿退房，在武陵源吃午餐。推荐土家酱香饼+绿豆粉，人均¥20，地道小吃。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">14:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">转场张家界市区</div>
+              <div class="sc-desc">乘武陵源→张家界市区的公交（约50分钟，¥12）。入住市区天门山附近的酒店，为明天天门山做准备。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">16:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">逛张家界市区</div>
+              <div class="sc-desc">沿澧水河散步，感受小城气息。可去人民广场附近逛逛，买些明天上山的零食水。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">18:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">晚餐：张家界米粉</div>
+              <div class="sc-desc">市区遍地米粉店，一碗牛肉粉¥12-15，配上酸豆角和辣椒，湖南人的快乐就是这么简单。可再加一份糖油粑粑¥5。</div>
+            </div>
+          </div>
+          <div class="day-cost">
+            <span>当日花费：小火车¥38 + 公交¥12 + 住宿¥120 + 餐饮¥50</span>
+            <span class="amount">¥220</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 5 -->
+      <div class="day-card">
+        <div class="day-header d5">
+          <div class="day-num">DAY 5</div>
+          <div class="day-title">天门山 · 索道 + 玻璃栈道 + 天门洞</div>
+          <div class="day-tag">🏔️ 刺激高空</div>
+        </div>
+        <div class="day-body">
+          <div class="schedule-item">
+            <div class="schedule-time">08:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">天门山索道站（市区）入园</div>
+              <div class="sc-desc">门票¥235（含索道+穿山扶梯）。天门山索道全长7.4km，世界最长高山客运索道，从市区直插山顶，穿越城市、田野、峡谷、云层，体验约30分钟。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">08:45</div>
+            <div class="schedule-content">
+              <div class="sc-title">玻璃栈道 + 鬼谷栈道</div>
+              <div class="sc-desc">山顶西线：悬于海拔1400m的峭壁上，脚下是万丈深渊。玻璃栈道需穿鞋套（¥5）。鬼谷栈道沿壁而建，惊险壮美。走完全程约2小时。恐高者可走靠山一侧。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">11:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">天门山寺 + 樱花湾</div>
+              <div class="sc-desc">山顶的古刹与观景平台，稍作休息。远眺群山，天气好时视野极远。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">12:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">午餐：山顶简餐</div>
+              <div class="sc-desc">山顶餐厅较贵，建议自带干粮。或买一碗泡面¥15+火腿肠，简单对付。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">13:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">穿山扶梯下天门洞</div>
+              <div class="sc-desc">乘世界首条山体内扶梯下山，共12段，穿山而过，非常震撼。抵达天门洞——99道弯公路上方的天然穿山溶洞，高131m。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">15:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">999级上天梯挑战</div>
+              <div class="sc-desc">从天门洞底爬999级台阶到洞口，坡度极陡，量力而行。登顶后回头望，成就感满满。也可走旁侧扶梯下去。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">17:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">索道/快线下山 → 回酒店</div>
+              <div class="sc-desc">乘快线缆车下至市区，结束天门山行程。回酒店休息，泡脚放松。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">19:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">晚餐：三下锅 or 烧烤</div>
+              <div class="sc-desc">市区夜市觅食，一份土家三下锅¥40，或去大庸桥吃烧烤，人均¥35。犒劳辛苦一天的自己。</div>
+            </div>
+          </div>
+          <div class="day-cost">
+            <span>当日花费：门票¥235 + 鞋套¥5 + 住宿¥120 + 餐饮¥60</span>
+            <span class="amount">¥420</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 6 -->
+      <div class="day-card">
+        <div class="day-header d6">
+          <div class="day-num">DAY 6</div>
+          <div class="day-title">大峡谷玻璃桥 + 宝峰湖</div>
+          <div class="day-tag">🌉 峡谷飞桥</div>
+        </div>
+        <div class="day-body">
+          <div class="schedule-item">
+            <div class="schedule-time">07:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">市区出发 → 张家界大峡谷</div>
+              <div class="sc-desc">在张家界汽车站乘班车前往慈利县三官寺乡（约1小时，¥25）。大峡谷门票¥128（含玻璃桥）。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">09:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">玻璃桥体验</div>
+              <div class="sc-desc">世界最高最长玻璃桥，全长430m，桥面距谷底300m。走在全透明桥面上，脚下是深渊峡谷，刺激至极。建议上午人少时体验，拍照效果也好。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">10:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">大峡谷徒步</div>
+              <div class="sc-desc">从玻璃桥下至谷底，沿溪徒步穿越峡谷。一线天、彩虹瀑布、神泉湖，全程约2小时。谷内凉爽幽静，溪水潺潺，与山顶景观截然不同。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">13:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">午餐 + 前往宝峰湖</div>
+              <div class="sc-desc">景区出口附近农家乐，土家菜人均¥30。餐后乘车前往武陵源宝峰湖（约30分钟）。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">15:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">宝峰湖游船</div>
+              <div class="sc-desc">门票¥96（含游船）。高山湖泊，水质清澈碧绿，群山环绕。坐船听土家阿妹对歌，湖光山色，宁静惬意。是整个行程中最放松的一段。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">17:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">返回市区 · 收拾行李</div>
+              <div class="sc-desc">乘公交回市区酒店，收拾行李准备明天返程。整理这几天的照片和回忆。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">19:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">晚餐：最后一顿张家界美食</div>
+              <div class="sc-desc">去吃一顿好的！推荐土家摔碗酒（人均¥50），摔碗豪饮，为旅程画个痛快句号。</div>
+            </div>
+          </div>
+          <div class="day-cost">
+            <span>当日花费：门票¥224 + 班车¥50 + 住宿¥120 + 餐饮¥80</span>
+            <span class="amount">¥474</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 7 -->
+      <div class="day-card">
+        <div class="day-header d7">
+          <div class="day-num">DAY 7</div>
+          <div class="day-title">张家界 → 醴陵 · 满载而归</div>
+          <div class="day-tag">🚄 返程日</div>
+        </div>
+        <div class="day-body">
+          <div class="schedule-item">
+            <div class="schedule-time">08:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">早餐 + 退房</div>
+              <div class="sc-desc">最后一碗张家界米粉¥12当早餐。退房寄存行李或随身携带。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">09:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">买特产 🛍️</div>
+              <div class="sc-desc">张家界特产：土家腊肉、莓茶、葛根粉、杜仲茶。去超市买比景区便宜很多。预算¥100，给家人朋友带点心意。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">11:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">前往张家界西站</div>
+              <div class="sc-desc">市区乘公交或打车前往张家界西站（打车约¥20，公交¥2）。建议提前1小时到站。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">12:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">高铁返程：张家界西 → 长沙南</div>
+              <div class="sc-desc">约2.5小时。车上整理照片，回味这几天的壮美山水。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">15:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">长沙南 → 醴陵东</div>
+              <div class="sc-desc">换乘高铁约30分钟回到醴陵，旅程圆满结束！🎉</div>
+            </div>
+          </div>
+          <div class="day-cost">
+            <span>当日花费：高铁¥190 + 打车¥20 + 餐饮¥30 + 特产¥100</span>
+            <span class="amount">¥340</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Food -->
+<section style="background: var(--white);">
+  <div class="container">
+    <div class="section-title">美食指南</div>
+    <div class="tips-grid">
+      <div class="tip-card food">
+        <h3>🍲 必吃特色</h3>
+        <ul>
+          <li><strong>土家三下锅</strong> — 腊肉+豆腐+萝卜炖一锅，张家界头牌菜，人均¥35-50</li>
+          <li><strong>张家界米粉</strong> — 早餐首选，牛肉粉/杂酱粉¥12-15，配酸豆角绝了</li>
+          <li><strong>土家酱香饼</strong> — 街边小吃，酥脆酱香，¥5一大张</li>
+          <li><strong>糖油粑粑</strong> — 糯米炸制裹红糖，¥5一份，甜蜜小食</li>
+          <li><strong>土家摔碗酒</strong> — 喝一碗摔一碗，豪气十足，人均¥50</li>
+          <li><strong>葛根粉</strong> — 当地特产，清热解暑，¥8一碗</li>
+        </ul>
+      </div>
+      <div class="tip-card food">
+        <h3>📍 吃饭去哪儿</h3>
+        <ul>
+          <li><strong>武陵源溪布街</strong> — 景区门口的美食街，选择多，人均¥30-50</li>
+          <li><strong>市区大庸桥</strong> — 夜市烧烤聚集地，烟火气十足</li>
+          <li><strong>市区南庄坪</strong> — 本地人吃饭的区域，价格实惠</li>
+          <li><strong>景区内</strong> — 贵且一般，建议自带干粮上山</li>
+          <li><strong>便利店</strong> — 武陵源有很多小超市，补给方便</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tips -->
+<section>
+  <div class="container">
+    <div class="section-title">实用贴士</div>
+    <div class="tips-grid">
+      <div class="tip-card save">
+        <h3>💰 省钱技巧</h3>
+        <ul>
+          <li>高铁票提前15天在12306购买，错峰出行更便宜</li>
+          <li>住宿选民宿/青旅而非酒店，武陵源¥80-120就能住不错</li>
+          <li>森林公园4日通票比单日票划算得多，3天都玩回本</li>
+          <li>景区内自带干粮+水，至少省¥100+</li>
+          <li>学生证/教师证等可享门票半价，记得带上</li>
+          <li>百龙天梯¥72非必须，走乱窜坡上山免费且风景好</li>
+          <li>特产去市区超市买，比景区便宜30%-50%</li>
+        </ul>
+      </div>
+      <div class="tip-card">
+        <h3>⚠️ 安全注意</h3>
+        <ul>
+          <li><strong>猴子！</strong> 森林公园猕猴多，不要喂食、不要对视、不要露食物</li>
+          <li>玻璃栈道/玻璃桥恐高者靠内侧走，不要低头看</li>
+          <li>山区天气多变，带雨衣比雨伞实用（风大打不了伞）</li>
+          <li>独自旅行告知家人每日行程，保持手机有电</li>
+          <li>999级上天梯很陡，膝盖不好量力而行</li>
+          <li>不要在未开发区域冒险拍照</li>
+        </ul>
+      </div>
+      <div class="tip-card">
+        <h3>📱 实用工具</h3>
+        <ul>
+          <li><strong>12306</strong> — 购买高铁票</li>
+          <li><strong>携程/美团</strong> — 预订住宿和景点门票（有时比现场便宜）</li>
+          <li><strong>高德地图</strong> — 导航+公交查询</li>
+          <li><strong>天气预报</strong> — 山区天气多变，提前查看</li>
+          <li><strong>充电宝</strong> — 景区拍照耗电快，必带10000mAh以上</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Packing -->
+<section style="background: var(--white);">
+  <div class="container">
+    <div class="section-title">行李清单</div>
+    <div class="packing-grid">
+      <div class="packing-group">
+        <h4>👕 衣物</h4>
+        <div class="items">
+          <span class="item">速干T恤 ×3</span>
+          <span class="item">长裤 ×2</span>
+          <span class="item">冲锋衣/薄外套</span>
+          <span class="item">内衣物 ×3</span>
+          <span class="item">袜子 ×4</span>
+          <span class="item">运动登山鞋</span>
+          <span class="item">拖鞋</span>
+        </div>
+      </div>
+      <div class="packing-group">
+        <h4>🎒 装备</h4>
+        <div class="items">
+          <span class="item">双肩包</span>
+          <span class="item">充电宝</span>
+          <span class="item">雨衣</span>
+          <span class="item">登山杖（可选）</span>
+          <span class="item">保温水壶</span>
+          <span class="item">防晒霜</span>
+          <span class="item">墨镜/遮阳帽</span>
+        </div>
+      </div>
+      <div class="packing-group">
+        <h4>💊 日用药品</h4>
+        <div class="items">
+          <span class="item">身份证</span>
+          <span class="item">学生证（半价）</span>
+          <span class="item">创可贴</span>
+          <span class="item">肠胃药</span>
+          <span class="item">感冒药</span>
+          <span class="item">驱蚊液</span>
+          <span class="item">纸巾/湿巾</span>
+        </div>
+      </div>
+      <div class="packing-group">
+        <h4>🍞 山上干粮</h4>
+        <div class="items">
+          <span class="item">面包</span>
+          <span class="item">卤蛋</span>
+          <span class="item">火腿肠</span>
+          <span class="item">能量棒</span>
+          <span class="item">水果</span>
+          <span class="item">榨菜</span>
+          <span class="item">矿泉水 ×2</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<div class="footer">
+  <p>🏔️ 张家界7日独行攻略 · 总预算 ¥2,892 / ¥3,000</p>
+  <p style="margin-top: 8px;">祝旅途愉快，山高水长，一路风景 <span class="heart">♥</span></p>
+  <p style="margin-top: 12px; font-size: 0.78rem; opacity: 0.5;">价格仅供参考，以实际购票为准 · 建议出发前在12306和携程确认最新票价</p>
+</div>
+
+</body>
+</html>

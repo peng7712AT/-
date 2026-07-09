@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>云南7日独行攻略 · 3000元昆大丽环线</title>
+<style>
+  :root {
+    --teal-deep: #0d5c63;
+    --teal-mid: #14919b;
+    --teal-light: #e0f4f5;
+    --coral: #e76f51;
+    --coral-light: #fdf0ec;
+    --gold: #e9c46a;
+    --blue: #2a9d8f;
+    --gray-900: #1a1a2e;
+    --gray-700: #444;
+    --gray-500: #777;
+    --gray-300: #ddd;
+    --gray-100: #f5f5f5;
+    --white: #fff;
+    --radius: 14px;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --shadow-hover: 0 8px 30px rgba(0,0,0,0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    background: var(--gray-100);
+    color: var(--gray-900);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+  .hero {
+    background: linear-gradient(135deg, #0d3b3e 0%, #0d5c63 40%, #14919b 100%);
+    color: #fff;
+    padding: 60px 0 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% 100%, rgba(255,255,255,0.08), transparent),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300'%3E%3Cpath d='M0,300 L0,200 Q80,140 160,170 Q240,100 320,130 Q400,70 480,100 Q560,50 640,80 Q720,30 800,60 Q880,20 960,50 Q1040,10 1120,40 L1200,20 L1200,300 Z' fill='rgba(255,255,255,0.05)'/%3E%3Ccircle cx='950' cy='80' r='30' fill='rgba(233,196,106,0.15)'/%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: bottom;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero h1 { font-size: 2.6rem; font-weight: 800; letter-spacing: 2px; margin-bottom: 10px; }
+  .hero .subtitle { font-size: 1.15rem; opacity: 0.85; font-weight: 300; }
+  .hero .badges { margin-top: 20px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .hero .badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    backdrop-filter: blur(4px);
+  }
+
+  section { padding: 40px 0; }
+  .section-title {
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--teal-deep);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-title::before {
+    content: ''; width: 5px; height: 28px;
+    background: var(--teal-mid); border-radius: 3px;
+  }
+
+  .overview-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px;
+  }
+  .overview-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 24px 18px; text-align: center;
+    box-shadow: var(--shadow); transition: transform 0.2s;
+  }
+  .overview-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  .overview-card .icon { font-size: 2rem; margin-bottom: 8px; }
+  .overview-card .label { font-size: 0.85rem; color: var(--gray-500); }
+  .overview-card .value { font-size: 1.25rem; font-weight: 700; color: var(--teal-deep); margin-top: 4px; }
+
+  .budget-wrap {
+    background: var(--white); border-radius: var(--radius);
+    padding: 30px; box-shadow: var(--shadow);
+  }
+  .budget-chart {
+    display: flex; height: 36px; border-radius: 10px; overflow: hidden; margin: 20px 0;
+  }
+  .budget-chart .seg {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem; color: #fff; font-weight: 600; transition: opacity 0.2s;
+  }
+  .budget-chart .seg:hover { opacity: 0.85; }
+  .budget-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; }
+  .legend-dot { width: 14px; height: 14px; border-radius: 4px; }
+  .budget-table { width: 100%; margin-top: 24px; border-collapse: collapse; }
+  .budget-table th {
+    text-align: left; padding: 10px 14px;
+    background: var(--teal-light); color: var(--teal-deep);
+    font-size: 0.9rem; font-weight: 600;
+  }
+  .budget-table th:first-child { border-radius: 8px 0 0 8px; }
+  .budget-table th:last-child { border-radius: 0 8px 8px 0; text-align: right; }
+  .budget-table td { padding: 10px 14px; border-bottom: 1px solid var(--gray-300); font-size: 0.92rem; }
+  .budget-table td:last-child { text-align: right; font-weight: 600; }
+  .budget-table tr:last-child td { border-bottom: none; }
+  .budget-total td {
+    border-top: 2px solid var(--teal-mid);
+    font-weight: 700; font-size: 1.05rem; color: var(--teal-deep); padding-top: 14px;
+  }
+
+  .timeline { position: relative; }
+  .day-card {
+    background: var(--white); border-radius: var(--radius);
+    box-shadow: var(--shadow); margin-bottom: 20px; overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .day-card:hover { box-shadow: var(--shadow-hover); }
+  .day-header {
+    display: flex; align-items: center; gap: 16px; padding: 18px 24px; color: #fff;
+  }
+  .day-header.d1 { background: linear-gradient(135deg, #e76f51, #c44536); }
+  .day-header.d2 { background: linear-gradient(135deg, #14919b, #0d5c63); }
+  .day-header.d3 { background: linear-gradient(135deg, #2a9d8f, #1b7a6e); }
+  .day-header.d4 { background: linear-gradient(135deg, #e9c46a, #d4a82e); }
+  .day-header.d5 { background: linear-gradient(135deg, #e76f51, #d35400); }
+  .day-header.d6 { background: linear-gradient(135deg, #0d5c63, #063a3e); }
+  .day-header.d7 { background: linear-gradient(135deg, #2a9d8f, #14919b); }
+  .day-num {
+    background: rgba(255,255,255,0.2); border-radius: 12px;
+    padding: 8px 16px; font-size: 0.85rem; font-weight: 600; white-space: nowrap;
+  }
+  .day-title { font-size: 1.15rem; font-weight: 700; }
+  .day-tag { margin-left: auto; font-size: 0.8rem; background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 20px; }
+  .day-body { padding: 20px 24px; }
+  .schedule-item { display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--gray-300); }
+  .schedule-item:last-child { border-bottom: none; }
+  .schedule-time { min-width: 80px; font-weight: 700; color: var(--teal-mid); font-size: 0.9rem; }
+  .schedule-content { flex: 1; }
+  .schedule-content .sc-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 2px; }
+  .schedule-content .sc-desc { font-size: 0.88rem; color: var(--gray-500); }
+  .day-cost {
+    margin-top: 12px; padding: 10px 16px; background: var(--gray-100);
+    border-radius: 10px; font-size: 0.88rem; color: var(--gray-700);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  .day-cost .amount { font-weight: 700; color: var(--coral); }
+
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .tip-card {
+    background: var(--white); border-radius: var(--radius); padding: 22px;
+    box-shadow: var(--shadow); border-left: 4px solid var(--teal-mid);
+  }
+  .tip-card.food { border-left-color: var(--coral); }
+  .tip-card.save { border-left-color: var(--blue); }
+  .tip-card.altitude { border-left-color: #9b59b6; }
+  .tip-card h3 { font-size: 1.05rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .tip-card ul { list-style: none; }
+  .tip-card li { font-size: 0.9rem; color: var(--gray-700); padding: 4px 0; padding-left: 20px; position: relative; }
+  .tip-card li::before { content: '•'; position: absolute; left: 6px; color: var(--teal-mid); font-weight: bold; }
+
+  .packing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .packing-group {
+    background: var(--white); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+  }
+  .packing-group h4 { font-size: 1rem; margin-bottom: 10px; color: var(--teal-deep); }
+  .packing-group .items { display: flex; flex-wrap: wrap; gap: 8px; }
+  .packing-group .item {
+    background: var(--teal-light); color: var(--teal-deep);
+    padding: 5px 14px; border-radius: 20px; font-size: 0.85rem;
+  }
+  .packing-group.altitude .item { background: #f5ecf7; color: #7d3c98; }
+
+  .warning-box {
+    background: #fff9e6; border: 1px solid #ffe082; border-radius: var(--radius);
+    padding: 16px 20px; margin: 20px 0; font-size: 0.9rem; color: #7d6608;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .warning-box .icon { font-size: 1.2rem; flex-shrink: 0; }
+  .alert-box {
+    background: #fde8f0; border: 1px solid #f5b7cc; border-radius: var(--radius);
+    padding: 16px 20px; margin: 20px 0; font-size: 0.9rem; color: #922b50;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .alert-box .icon { font-size: 1.2rem; flex-shrink: 0; }
+
+  .route-map {
+    background: var(--white); border-radius: var(--radius); padding: 30px;
+    box-shadow: var(--shadow); margin-bottom: 24px; text-align: center;
+  }
+  .route-flow {
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px;
+    font-size: 0.95rem; font-weight: 600;
+  }
+  .route-node {
+    padding: 10px 22px; border-radius: 12px; color: #fff;
+  }
+  .route-arrow { color: var(--gray-500); font-size: 1.2rem; }
+
+  .footer {
+    text-align: center; padding: 40px 20px;
+    background: var(--gray-900); color: rgba(255,255,255,0.6); font-size: 0.85rem;
+  }
+  .footer .heart { color: #e74c3c; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.8rem; }
+    .day-header { flex-wrap: wrap; }
+    .day-tag { margin-left: 0; margin-top: 4px; }
+    .schedule-item { flex-direction: column; gap: 4px; }
+    .schedule-time { min-width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="container hero-content">
+    <h1>🏔️ 云南7日独行攻略</h1>
+    <p class="subtitle">醴陵出发 · 3000元预算 · 昆明-大理-丽江经典环线</p>
+    <div class="badges">
+      <span class="badge">🚄 高铁直达昆明</span>
+      <span class="badge">🌊 洱海骑行</span>
+      <span class="badge">🏔️ 玉龙雪山</span>
+      <span class="badge">🏡 古城慢生活</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="section-title">行程概览</div>
+    <div class="overview-grid">
+      <div class="overview-card">
+        <div class="icon">📅</div>
+        <div class="label">行程天数</div>
+        <div class="value">7天6晚</div>
+      </div>
+      <div class="overview-card">
+        <div class="icon">💰</div>
+        <div class="label">总预算</div>
+        <div class="value">¥2,920</div>
+      </div>
+      <div class="overview-card">
+        <div class="icon">📍</div>
+        <div class="label">途经城市</div>
+        <div class="value">昆大丽</div>
+      </div>
+      <div class="overview-card">
+        <div class="icon">🚄</div>
+        <div class="label">单程交通</div>
+        <div class="value">约6h</div>
+      </div>
+      <div class="overview-card">
+        <div class="icon">⛰️</div>
+        <div class="label">最高海拔</div>
+        <div class="value">3,200m</div>
+      </div>
+    </div>
+
+    <div class="route-map">
+      <div class="route-flow">
+        <span class="route-node" style="background:#e76f51;">醴陵</span>
+        <span class="route-arrow">→</span>
+        <span class="route-node" style="background:#14919b;">昆明</span>
+        <span class="route-arrow">→</span>
+        <span class="route-node" style="background:#2a9d8f;">大理</span>
+        <span class="route-arrow">→</span>
+        <span class="route-node" style="background:#e9c46a; color:#7d6608;">丽江</span>
+        <span class="route-arrow">→</span>
+        <span class="route-node" style="background:#14919b;">昆明</span>
+        <span class="route-arrow">→</span>
+        <span class="route-node" style="background:#e76f51;">醴陵</span>
+      </div>
+      <p style="margin-top: 14px; font-size: 0.88rem; color: var(--gray-500);">经典昆大丽环线 · 湖光山色 + 古城人文 + 雪山草甸</p>
+    </div>
+
+    <div class="warning-box">
+      <span class="icon">💡</span>
+      <div>
+        <strong>预算说明：</strong>云南距醴陵较远，往返高铁约¥1,000占预算1/3。本攻略通过选住青旅民宿、自带干粮上山、精选免费景点等方式，将总花费控制在¥2,920。如预算可加至¥3,500-4,000，体验会宽裕很多（可选洱海游船、雪山大索道、印象丽江演出等）。
+      </div>
+    </div>
+
+    <div class="alert-box">
+      <span class="icon">⚠️</span>
+      <div>
+        <strong>高原提醒：</strong>昆明海拔1,900m、大理2,000m、丽江2,400m、玉龙雪山甘海子3,200m。大部分人无严重高反，但需注意防晒、缓步慢行、多喝水。有心血管疾病者请咨询医生后再出行。
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background: var(--white);">
+  <div class="container">
+    <div class="section-title">预算明细（总计 ¥2,920）</div>
+    <div class="budget-wrap">
+      <div class="budget-chart">
+        <div class="seg" style="width:52.9%; background:#0d5c63;">往返高铁</div>
+        <div class="seg" style="width:15.3%; background:#14919b;">城际交通</div>
+        <div class="seg" style="width:14.7%; background:#2a9d8f;">住宿</div>
+        <div class="seg" style="width:15.6%; background:#e76f51;">餐饮</div>
+        <div class="seg" style="width:7.9%; background:#e9c46a; color:#7d6608;">门票</div>
+        <div class="seg" style="width:8.9%; background:#9b59b6;">其他</div>
+      </div>
+      <div class="budget-legend">
+        <div class="legend-item"><span class="legend-dot" style="background:#0d5c63;"></span>往返高铁 ¥1,000</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#14919b;"></span>城际火车 ¥445</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#2a9d8f;"></span>住宿6晚 ¥430</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#e76f51;"></span>餐饮7天 ¥455</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#e9c46a;"></span>门票 ¥230</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#9b59b6;"></span>其他 ¥260</div>
+      </div>
+
+      <table class="budget-table">
+        <thead>
+          <tr><th>项目</th><th>明细</th><th>金额</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>🚄 往返高铁</td>
+            <td>醴陵东→昆明南 ¥500 × 2（直达，约6h）</td>
+            <td>¥1,000</td>
+          </tr>
+          <tr>
+            <td>🚂 城际交通</td>
+            <td>昆明→大理高铁¥145 + 大理→丽江火车¥80 + 丽江→昆明高铁¥220</td>
+            <td>¥445</td>
+          </tr>
+          <tr>
+            <td>🚌 当地交通</td>
+            <td>三城公交/地铁/打车/租电动车等</td>
+            <td>¥100</td>
+          </tr>
+          <tr>
+            <td>🏨 住宿（6晚）</td>
+            <td>昆明1晚¥70 + 大理2晚¥75×2 + 丽江3晚¥70×3，青旅/民宿多人间或经济房</td>
+            <td>¥430</td>
+          </tr>
+          <tr>
+            <td>🍚 餐饮（7天）</td>
+            <td>日均¥65，早餐¥10+午餐¥25+晚餐¥30，以米线/小吃/小炒为主</td>
+            <td>¥455</td>
+          </tr>
+          <tr>
+            <td>🎫 景区门票</td>
+            <td>丽江古城维护费¥50 + 玉龙雪山进山费¥100 + 蓝月谷环保车¥20 + 洱海租车¥30 + 其他¥30</td>
+            <td>¥230</td>
+          </tr>
+          <tr>
+            <td>📋 其他</td>
+            <td>保险¥30 + 零食水¥50 + 特产¥80 + 应急备用¥100</td>
+            <td>¥260</td>
+          </tr>
+          <tr class="budget-total">
+            <td>合计</td>
+            <td>剩余 ¥80 可灵活使用</td>
+            <td>¥2,920</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-title">每日行程</div>
+    <div class="timeline">
+
+      <!-- Day 1 -->
+      <div class="day-card">
+        <div class="day-header d1">
+          <div class="day-num">DAY 1</div>
+          <div class="day-title">醴陵 → 昆明 · 春城初见</div>
+          <div class="day-tag">🚄 交通日</div>
+        </div>
+        <div class="day-body">
+          <div class="schedule-item">
+            <div class="schedule-time">07:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">醴陵东站出发</div>
+              <div class="sc-desc">乘坐直达昆明南的高铁（约6小时，¥500）。这条沪昆高铁线路穿越湖南、贵州、云南三省，沿途风景从丘陵变成喀斯特地貌，一路赏景。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">13:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">抵达昆明南站</div>
+              <div class="sc-desc">地铁1号线/4号线转市区（约40分钟，¥6）。昆明海拔1,900m，抵达后放慢节奏，适应高原。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">14:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">入住 + 翠湖公园</div>
+              <div class="sc-desc">建议住在翠湖/南屏街附近，交通便利。翠湖公园免费，湖光树影，冬天有红嘴鸥。慢走慢逛，感受"春城"的惬意。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">16:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">云南大学 + 文化巷</div>
+              <div class="sc-desc">云大校园古朴优美，银杏道很有韵味（非秋季也值得逛）。文化巷是文艺小街，有独立书店和咖啡馆，可免费逛逛。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">18:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">晚餐：过桥米线 🍜</div>
+              <div class="sc-desc">昆明必吃过桥米线！推荐建新园或桥香园，一碗¥20-30。滚烫鸡汤上桌，自放配料和米线，仪式感满满。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">20:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">南屏街夜逛</div>
+              <div class="sc-desc">昆明最热闹的步行街，免费。感受市井烟火气，买点明天火车上的零食水果。</div>
+            </div>
+          </div>
+          <div class="day-cost">
+            <span>高铁¥500 + 地铁¥6 + 住宿¥70 + 餐饮¥45 + 零食¥15</span>
+            <span class="amount">¥636</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 2 -->
+      <div class="day-card">
+        <div class="day-header d2">
+          <div class="day-num">DAY 2</div>
+          <div class="day-title">昆明 → 大理 · 滇池风花</div>
+          <div class="day-tag">🌊 湖光初见</div>
+        </div>
+        <div class="day-body">
+          <div class="schedule-item">
+            <div class="schedule-time">07:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">早餐：小锅米线</div>
+              <div class="sc-desc">昆明特色早餐，小铜锅煮米线，鲜肉冒子，¥12一碗，热乎管饱。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">08:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">滇池海埂公园（免费）</div>
+              <div class="sc-desc">昆明标志性景点，免费开放。湖面开阔，西山睡美人山影倒映。冬季有数万红嘴鸥，其他季节也风景宜人。沿湖散步拍照约1.5小时。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">11:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">前往昆明站 · 退房取行李</div>
+              <div class="sc-desc">回酒店退房，乘地铁前往昆明站（注意：昆明站≠昆明南站）。提前在12306购好昆明→大理的高铁票。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">12:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">高铁：昆明 → 大理（约2h，¥145）</div>
+              <div class="sc-desc">沿途穿越楚雄彝族自治州，窗外是红土地和喀斯特山丘。车上吃自备午餐。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">15:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">抵达大理 · 入住古城</div>
+              <div class="sc-desc">大理站出站后乘8路公交或三塔专线到大理古城（约40分钟，¥3）。建议住古城内或洱海边民宿，方便游玩。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">16:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">大理古城慢逛</div>
+              <div class="sc-desc">古城免费进入。沿复兴路走，五华楼登高俯瞰古城全貌。洋人街、人民路有各种手作小店和文艺咖啡馆。白族建筑青瓦白墙，非常有味道。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">19:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">晚餐：白族砂锅鱼 + 乳扇</div>
+              <div class="sc-desc">大理特色砂锅鱼，洱海鱼炖煮，鲜嫩入味，人均¥35。再来一份烤乳扇¥8，白族特色奶制品小吃。</div>
+            </div>
+          </div>
+          <div class="day-cost">
+            <span>高铁¥145 + 公交¥6 + 住宿¥75 + 餐饮¥55</span>
+            <span class="amount">¥281</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 3 -->
+      <div class="day-card">
+        <div class="day-header d3">
+          <div class="day-num">DAY 3</div>
+          <div class="day-title">大理 · 洱海骑行 · 风花雪月</div>
+          <div class="day-tag">🚴 全程最美</div>
+        </div>
+        <div class="day-body">
+          <div class="schedule-item">
+            <div class="schedule-time">08:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">租自行车/电动车出发</div>
+              <div class="sc-desc">古城有很多租车店，自行车¥30/天，电动车¥50/天。推荐骑行洱海西线：才村→龙龙龛→磻溪→古生→廊桥→磻溪S湾，全程约20km，平路好骑。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">09:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">才村码头 · 洱海晨光</div>
+              <div class="sc-desc">洱海最近的观湖点，水面如镜，苍山倒映。早晨光线柔和，是拍照最佳时段。免费。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">10:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">磻溪村S湾 · 网红打卡</div>
+              <div class="sc-desc">洱海边最美的S弯道，树影婆娑，湖光一线。大理最出片的地点之一，免费。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">12:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">午餐：喜洲粑粑 + 凉米线</div>
+              <div class="sc-desc">骑行至喜洲古镇，吃喜洲粑粑（咸甜两种，¥6/个）和凉鸡米线¥15。酥脆的粑粑配冰凉米线，骑行完美午餐。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">13:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">喜洲古镇 · 严家大院外观</div>
+              <div class="sc-desc">喜洲是白族民居建筑博物馆，"三坊一照壁""四合五天井"格局。古镇免费逛，走在石板路上看白墙青瓦的老宅，比大理古城更原生态。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">16:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">骑行返回 · 廊桥日落</div>
+              <div class="sc-desc">返程途中在廊桥停留，这是伸入洱海的小石桥，日落时分剪影绝美。苍山日暮，洱海泛金，"风花雪月"四字此时最应景。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">18:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">晚餐：木瓜鸡 or 生皮</div>
+              <div class="sc-desc">白族特色木瓜鸡（酸木瓜炖鸡，酸鲜开胃，人均¥35），或尝尝大理生皮（白族传统凉拌生猪肉，肠胃好的可以挑战）。古城内小馆子人均¥30-40。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">20:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">古城酒吧街（免费逛）</div>
+              <div class="sc-desc">人民路下段有民谣酒吧，不消费也可以在门口听歌。大理夜生活比丽江安静，适合发呆放空。</div>
+            </div>
+          </div>
+          <div class="day-cost">
+            <span>租车¥30 + 住宿¥75 + 餐饮¥55 + 零食¥10</span>
+            <span class="amount">¥170</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 4 -->
+      <div class="day-card">
+        <div class="day-header d4">
+          <div class="day-num">DAY 4</div>
+          <div class="day-title">大理 → 丽江 · 苍山远眺入古城</div>
+          <div class="day-tag">🚂 转场丽江</div>
+        </div>
+        <div class="day-body">
+          <div class="schedule-item">
+            <div class="schedule-time">08:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">早餐 + 退房</div>
+              <div class="sc-desc">大理古城吃一碗巍山耙肉饵丝¥12，云南人的 Comfort Food。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">09:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">崇圣寺三塔（外观免费）</div>
+              <div class="sc-desc">大理地标，三塔倒影池拍照经典机位。门票¥75较贵，预算有限可在外围拍摄三塔全景，效果也很好。省钱之选：在214国道旁的三塔观景台免费拍。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">11:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">前往大理站</div>
+              <div class="sc-desc">乘公交返回大理火车站，准备前往丽江。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">12:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">火车：大理 → 丽江（约2h，¥80）</div>
+              <div class="sc-desc">沿途穿越白族村落和山谷田园，风景渐变。丽江海拔2,400m，比大理高400m，注意放缓节奏。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">15:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">抵达丽江 · 入住古城</div>
+              <div class="sc-desc">丽江站乘4路/18路公交到古城（约30分钟，¥2）。建议住古城外围的客栈（古城内石板路拖行李不便），¥70/晚的青旅或经济房。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">16:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">丽江古城初探</div>
+              <div class="sc-desc">古城维护费¥50（一次缴纳，有效期数日）。大水车→四方街→木府（外观）→酒吧街。纳西族建筑、小桥流水、雪山远眺，和风花雪月的大理气质完全不同。慢慢逛，找家小店坐坐。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">18:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">晚餐：腊排骨火锅</div>
+              <div class="sc-desc">丽江必吃！腊排骨炖火锅，配当地蔬菜，汤鲜肉香，人均¥40。古城周边很多馆子，推荐去象山市场吃，本地人去的多的更实惠。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">20:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">古城夜景 · 四方街打跳</div>
+              <div class="sc-desc">晚上古城灯火通明，四方街有纳西族打跳（集体歌舞），游客可加入，免费。感受纳西族的热情与活力。</div>
+            </div>
+          </div>
+          <div class="day-cost">
+            <span>火车¥80 + 公交¥8 + 住宿¥70 + 古城费¥50 + 餐饮¥50</span>
+            <span class="amount">¥258</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 5 -->
+      <div class="day-card">
+        <div class="day-header d5">
+          <div class="day-num">DAY 5</div>
+          <div class="day-title">丽江 · 黑龙潭 + 白沙古镇</div>
+          <div class="day-tag">🏔️ 雪山倒影</div>
+        </div>
+        <div class="day-body">
+          <div class="schedule-item">
+            <div class="schedule-time">08:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">早餐：鸡豆凉粉 + 丽江粑粑</div>
+              <div class="sc-desc">鸡豆凉粉¥8，丽江粑粑¥6，地道纳西早餐，好吃不贵。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">09:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">黑龙潭公园（免费）</div>
+              <div class="sc-desc">丽江最佳免费景点！潭水碧蓝，玉龙雪山倒映水中，经典的明信片角度就在这里。拍完照沿潭边走，五凤楼、得月楼古建精美。全程约1.5小时。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">11:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">乘公交前往白沙古镇</div>
+              <div class="sc-desc">6路公交从古城到白沙（约30分钟，¥2）。白沙是丽江最古老的纳西村落，比大研古城安静太多，没有商业化喧嚣。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">12:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">白沙古镇午餐</div>
+              <div class="sc-desc">镇上小馆子，一碗纳西杂锅菜¥20，本地家常味。白沙壁画（门票¥30可选看），是明代纳西、藏、汉多民族绘画艺术的融合，非常珍贵。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">14:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">白沙古镇慢逛 · 看雪山</div>
+              <div class="sc-desc">走在石板路上，抬头就是玉龙雪山。白沙牌坊、四方街、老房子，随手一拍就是大片。找个咖啡馆坐下来发呆，¥15一杯手冲，看雪山消磨下午。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">16:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">返回古城 · 大研花巷</div>
+              <div class="sc-desc">乘公交回古城。大研花巷有免费的丽江之眼观景台，俯瞰古城全景，日落时分尤其美。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">19:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">晚餐：纳西烤鱼 or 汽锅鸡</div>
+              <div class="sc-desc">纳西烤鱼用当地香料烤制，外焦里嫩，人均¥35。或来一份云南汽锅鸡，蒸汽通过土锅中央气嘴蒸熟，原汁原味。</div>
+            </div>
+          </div>
+          <div class="day-cost">
+            <span>公交¥6 + 住宿¥70 + 餐饮¥55 + 咖啡¥15 + 白沙壁画¥30</span>
+            <span class="amount">¥176</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 6 -->
+      <div class="day-card">
+        <div class="day-header d6">
+          <div class="day-num">DAY 6</div>
+          <div class="day-title">玉龙雪山 · 蓝月谷仙境</div>
+          <div class="day-tag">🏔️ 全程高潮</div>
+        </div>
+        <div class="day-body">
+          <div class="schedule-item">
+            <div class="schedule-time">07:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">早起出发 · 乘雪山专线</div>
+              <div class="sc-desc">在古城口乘雪山专线大巴（¥15，约40分钟）。建议早出发避开人潮和下午云雾。自带干粮和水，山上餐饮极贵。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">08:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">甘海子牧场 · 雪山脚下</div>
+              <div class="sc-desc">海拔3,100m的高山草甸，玉龙雪山13峰一字排开，气势磅礴。此处免费观赏拍照，是看雪山全景的最佳位置。深呼吸，感受高原的辽阔。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">10:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">蓝月谷 🏔️💧</div>
+              <div class="sc-desc">全程最美的景色！雪山融水形成的梯级湖泊，水色碧蓝如玉，远山白雪皑皑，恍若仙境。门票已含进山费，环保车¥20。沿栈道走完全程约2小时，每个角度看水色都不同。拍照天堂！</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">12:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">午餐：自带干粮</div>
+              <div class="sc-desc">在蓝月谷休息区吃自备面包、卤蛋、巧克力。山上盒饭¥40+，泡面¥20，自带可省¥50+。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">14:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">甘海子远眺雪山 · 拍照留念</div>
+              <div class="sc-desc">返回甘海子，下午光线不同，再拍一组雪山大片。如预算允许且身体无不适，可加选大索道登顶冰川公园（¥120+¥120环保车，海拔4,506m），看万年冰川。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">16:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">返回丽江古城</div>
+              <div class="sc-desc">乘专线大巴返回。回客栈休息，泡脚放松。高原徒步一天会比较累，早点休息。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">19:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">晚餐：滋补土鸡火锅</div>
+              <div class="sc-desc">爬完雪山来一锅热腾腾的土鸡火锅补补，人均¥40。丽江古城周边或象山市场都好吃。</div>
+            </div>
+          </div>
+          <div class="day-cost">
+            <span>大巴¥30 + 进山费¥100 + 环保车¥20 + 住宿¥70 + 餐饮¥40 + 干粮¥15</span>
+            <span class="amount">¥275</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 7 -->
+      <div class="day-card">
+        <div class="day-header d7">
+          <div class="day-num">DAY 7</div>
+          <div class="day-title">丽江 → 昆明 → 醴陵 · 满载而归</div>
+          <div class="day-tag">🚄 返程日</div>
+        </div>
+        <div class="day-body">
+          <div class="schedule-item">
+            <div class="schedule-time">07:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">早餐 + 退房</div>
+              <div class="sc-desc">最后一碗丽江粑粑¥6 + 酥油茶¥8，跟云南说再见。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">08:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">买特产 🛍️</div>
+              <div class="sc-desc">丽江特产：鲜花饼、普洱茶、纳西银饰、耗牛肉干。去古城外超市或忠义市场买，比景区便宜很多。预算¥80。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">10:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">高铁：丽江 → 昆明（约3.5h，¥220）</div>
+              <div class="sc-desc">车上整理照片，回味苍山洱海和玉龙雪山。这7天走了3座城，看了湖、雪山、古城，值了。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">14:00</div>
+            <div class="schedule-content">
+              <div class="sc-title">昆明站 → 昆明南站转车</div>
+              <div class="sc-desc">地铁1号线连接两站（约30分钟，¥5）。在昆明南站买份过桥米线当午饭¥25，最后一顿云南味。</div>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">15:30</div>
+            <div class="schedule-content">
+              <div class="sc-title">高铁：昆明南 → 醴陵东（约6h，¥500）</div>
+              <div class="sc-desc">穿越云贵高原回湖南，旅程圆满结束！🎉</div>
+            </div>
+          </div>
+          <div class="day-cost">
+            <span>高铁¥720 + 地铁¥11 + 餐饮¥31 + 特产¥80</span>
+            <span class="amount">¥842</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section style="background: var(--white);">
+  <div class="container">
+    <div class="section-title">美食指南</div>
+    <div class="tips-grid">
+      <div class="tip-card food">
+        <h3>🍜 昆明美食</h3>
+        <ul>
+          <li><strong>过桥米线</strong> — 云南名片，鸡汤滚烫自放配料，¥20-30</li>
+          <li><strong>小锅米线</strong> — 铜锅现煮，鲜肉冒子，¥12一碗</li>
+          <li><strong>汽锅鸡</strong> — 蒸汽土锅炖鸡，原汁原味，¥35/份</li>
+          <li><strong>鲜花饼</strong> — 玫瑰花馅酥饼，¥3-5/个，必买特产</li>
+          <li><strong>烧饵块</strong> — 烤糯米饼抹酱，¥5，街头小吃</li>
+        </ul>
+      </div>
+      <div class="tip-card food">
+        <h3>🐟 大理美食</h3>
+        <ul>
+          <li><strong>白族砂锅鱼</strong> — 洱海鱼炖煮，鲜嫩入味，人均¥35</li>
+          <li><strong>喜洲粑粑</strong> — 咸/甜两种，酥脆层多，¥6/个</li>
+          <li><strong>烤乳扇</strong> — 白族特色奶制品，¥8/份</li>
+          <li><strong>木瓜鸡</strong> — 酸木瓜炖鸡，酸鲜开胃，人均¥35</li>
+          <li><strong>凉鸡米线</strong> — 大理夏日首选，¥15/碗</li>
+        </ul>
+      </div>
+      <div class="tip-card food">
+        <h3>🥘 丽江美食</h3>
+        <ul>
+          <li><strong>腊排骨火锅</strong> — 丽江头牌，腌排骨炖锅，人均¥40</li>
+          <li><strong>鸡豆凉粉</strong> — 鸡豆做的凉粉，¥8/碗</li>
+          <li><strong>纳西烤鱼</strong> — 香料烤制，外焦里嫩，人均¥35</li>
+          <li><strong>丽江粑粑</strong> — 酥油面团烤制，¥6/个</li>
+          <li><strong>酥油茶</strong> — 纳西传统饮品，¥8/壶</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-title">实用贴士</div>
+    <div class="tips-grid">
+      <div class="tip-card save">
+        <h3>💰 省钱核心策略</h3>
+        <ul>
+          <li>高铁票提前15天在12306抢，错峰出行更便宜</li>
+          <li>住青旅多人间或古城外围经济房，¥60-80/晚</li>
+          <li>三塔、苍山索道等¥70+景点选外观/替代方案，省¥200+</li>
+          <li>玉龙雪山选甘海子+蓝月谷方案（¥120含车），不登顶也能看绝景</li>
+          <li>山上自带干粮，省¥50+/天</li>
+          <li>特产去市场/超市买，比景区便宜30-50%</li>
+          <li>洱海骑行比游船省¥100，且更自由</li>
+          <li>学生证/教师证可享门票优惠，务必携带</li>
+        </ul>
+      </div>
+      <div class="tip-card altitude">
+        <h3>🏔️ 高原适应指南</h3>
+        <ul>
+          <li>到昆明第一天放慢节奏，不要剧烈运动</li>
+          <li>多喝水、多吃水果，少喝酒精和咖啡因</li>
+          <li>玉龙雪山甘海子3,100m，大部分无高反</li>
+          <li>如选大索道登顶（4,506m），提前在丽江买氧气瓶¥30</li>
+          <li>高原紫外线极强，防晒霜SPF50+必涂，墨镜帽子必戴</li>
+          <li>高原干燥，带润唇膏和身体乳</li>
+          <li>有心脏病/高血压/孕妇，不建议登顶雪山</li>
+        </ul>
+      </div>
+      <div class="tip-card">
+        <h3>⚠️ 出行注意</h3>
+        <ul>
+          <li>昆明站≠昆明南站，转车预留至少1小时</li>
+          <li>丽江古城石板路拖行李箱极难走，住古城外围</li>
+          <li>洱海骑行注意防晒，西线无遮挡</li>
+          <li>独自旅行告知家人每日行程，保持手机有电</li>
+          <li>雨季6-8月带雨衣，云南"一山有四季"</li>
+          <li>古城酒吧消费高，听听就好不一定要进去</li>
+          <li>云南早晚温差大（10-15°C），带件薄外套</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background: var(--white);">
+  <div class="container">
+    <div class="section-title">行李清单</div>
+    <div class="packing-grid">
+      <div class="packing-group">
+        <h4>👕 衣物（洋葱穿法）</h4>
+        <div class="items">
+          <span class="item">速干T恤 ×3</span>
+          <span class="item">长裤 ×2</span>
+          <span class="item">薄抓绒/外套</span>
+          <span class="item">内衣物 ×3</span>
+          <span class="item">袜子 ×4</span>
+          <span class="item">运动鞋</span>
+          <span class="item">凉拖</span>
+        </div>
+      </div>
+      <div class="packing-group">
+        <h4>🎒 装备</h4>
+        <div class="items">
+          <span class="item">双肩包</span>
+          <span class="item">充电宝</span>
+          <span class="item">雨衣</span>
+          <span class="item">保温水壶</span>
+          <span class="item">防晒霜SPF50+</span>
+          <span class="item">墨镜</span>
+          <span class="item">遮阳帽</span>
+          <span class="item">润唇膏</span>
+        </div>
+      </div>
+      <div class="packing-group altitude">
+        <h4>💊 高原防护</h4>
+        <div class="items">
+          <span class="item">红景天（提前3天）</span>
+          <span class="item">葡萄糖口服液</span>
+          <span class="item">晕车药</span>
+          <span class="item">肠胃药</span>
+          <span class="item">感冒药</span>
+          <span class="item">创可贴</span>
+        </div>
+      </div>
+      <div class="packing-group">
+        <h4>🍞 山上干粮</h4>
+        <div class="items">
+          <span class="item">面包</span>
+          <span class="item">卤蛋</span>
+          <span class="item">巧克力</span>
+          <span class="item">能量棒</span>
+          <span class="item">火腿肠</span>
+          <span class="item">矿泉水 ×2</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+  <p>🏔️ 云南7日独行攻略 · 昆明-大理-丽江 · 总预算 ¥2,920 / ¥3,000</p>
+  <p style="margin-top: 8px;">苍山洱海，风花雪月，愿你一路繁花 <span class="heart">♥</span></p>
+  <p style="margin-top: 12px; font-size: 0.78rem; opacity: 0.5;">价格仅供参考，以实际购票为准 · 建议出发前在12306确认最新车次和票价</p>
+</div>
+
+</body>
+</html>
